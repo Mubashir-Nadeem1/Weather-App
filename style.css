@@ -1,6 +1,10 @@
 /* =========================
    RESET + BASE
 ========================= */
+html {
+    height: 100%;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -9,9 +13,10 @@
 }
 
 body {
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
     width: 100%;
-    overflow-x: hidden;
+    overflow: hidden;
     color: #fff;
 
     background: url("./images/background.jpg")
@@ -50,6 +55,7 @@ body {
     padding: 20px;
     flex: 1;
     min-height: 0;
+    overflow: hidden;
 }
 
 /* =========================
@@ -68,6 +74,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    overflow: hidden;
 
     box-shadow: 0 20px 60px rgba(0,0,0,0.4);
 
@@ -250,6 +257,8 @@ body {
 ========================= */
 .forecast {
     flex: 1;
+    min-width: 0;
+    overflow: hidden;
 
     background: rgba(20, 20, 20, 0.45);
     backdrop-filter: blur(18px);
@@ -356,10 +365,10 @@ body {
 ========================= */
 .footer {
     text-align: center;
-    padding: 12px 16px;
-    margin-top: auto;
+    padding: 10px 16px;
 
     font-size: 13px;
+    flex-shrink: 0;
 
     background: rgba(0,0,0,0.48);
     backdrop-filter: blur(10px);
@@ -386,16 +395,24 @@ body {
 @media (max-width: 1000px) {
 
     body {
+        height: auto;
+        min-height: 100vh;
         overflow-y: auto;
     }
 
     .dashboard {
         flex-direction: column;
         height: auto;
+        overflow: visible;
     }
 
     .sidebar {
         width: 100%;
         min-width: 100%;
+        overflow: visible;
+    }
+
+    .forecast {
+        overflow: visible;
     }
 }
