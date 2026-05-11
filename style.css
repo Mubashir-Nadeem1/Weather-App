@@ -19,7 +19,7 @@ body {
     overflow: hidden;
     color: #fff;
 
-    background: url("./images/background.jpg")
+    background: #0f1115 url("./images/background.jpg")
     no-repeat center center/cover;
 
     display: flex;
