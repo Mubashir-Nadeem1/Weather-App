@@ -1,0 +1,401 @@
+/* =========================
+   RESET + BASE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    color: #fff;
+
+    background: url("./images/pexels-jayaudaykmar-5992498.jpg")
+    no-repeat center center/cover;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   HEADER (GLASS STYLE)
+========================= */
+.header {
+    text-align: center;
+    padding: 16px;
+
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+.dashboard {
+    display: flex;
+    gap: 20px;
+
+    padding: 20px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* =========================
+   SIDEBAR (APPLE GLASS CARD)
+========================= */
+.sidebar {
+    width: 420px;
+    min-width: 420px;
+
+    background: rgba(20, 20, 20, 0.55);
+    backdrop-filter: blur(18px);
+
+    border-radius: 22px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+
+    transition: 0.4s ease;
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+.search {
+    display: flex;
+    gap: 10px;
+}
+
+.search input {
+    flex: 1;
+    padding: 12px 14px;
+
+    border: none;
+    border-radius: 12px;
+
+    outline: none;
+
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+
+    transition: 0.3s;
+}
+
+.search input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.search input:focus {
+    background: rgba(255,255,255,0.12);
+}
+
+.search button {
+    padding: 12px 14px;
+    min-width: 52px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #4da3ff;
+    color: #fff;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search button:hover {
+    background: #2f8df2;
+    transform: translateY(-2px);
+}
+
+.search button:disabled {
+    cursor: wait;
+    opacity: 0.75;
+    transform: none;
+}
+
+.status-message {
+    min-height: 20px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.78);
+}
+
+.status-message.error {
+    color: #ffb4a8;
+}
+
+/* =========================
+   CALENDAR BOX
+========================= */
+.calendar-box {
+    background: rgba(255,255,255,0.06);
+    padding: 12px;
+    border-radius: 14px;
+}
+
+.calendar-box label {
+    font-size: 13px;
+    opacity: 0.8;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.calendar-box input {
+    width: 100%;
+    padding: 10px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #fff;
+    color: #000;
+
+    outline: none;
+}
+
+/* =========================
+   CURRENT WEATHER
+========================= */
+.weather-now {
+    text-align: center;
+    margin-top: 10px;
+
+    animation: fadeUp 0.6s ease;
+}
+
+.weather-now h2 {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.weather-now p {
+    opacity: 0.8;
+    margin-top: 4px;
+}
+
+/* =========================
+   TEMPERATURE DISPLAY
+========================= */
+.temp {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 10px;
+}
+
+.temp img {
+    width: 90px;
+}
+
+.temp h1 {
+    font-size: 52px;
+    font-weight: 500;
+}
+
+/* =========================
+   CONDITION
+========================= */
+.condition {
+    margin-top: 10px;
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* =========================
+   STATS CARDS
+========================= */
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stats div {
+    background: rgba(255,255,255,0.06);
+
+    padding: 14px;
+    border-radius: 14px;
+
+    font-size: 14px;
+
+    transition: 0.3s ease;
+}
+
+.stats div:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   FORECAST PANEL
+========================= */
+.forecast {
+    flex: 1;
+
+    background: rgba(20, 20, 20, 0.45);
+    backdrop-filter: blur(18px);
+
+    border-radius: 22px;
+    padding: 20px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* TITLE */
+.forecast h2 {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* FORECAST LIST */
+.forecast-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#forecastContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* HEADINGS */
+.forecast-headings {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    padding: 10px 15px;
+
+    font-size: 13px;
+    opacity: 0.7;
+
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.forecast-headings span {
+    justify-self: center;
+}
+
+.forecast-headings span:first-child {
+    justify-self: start;
+}
+
+/* FORECAST ROW (DYNAMIC) */
+.row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    gap: 10px;
+    align-items: center;
+
+    padding: 18px 15px;
+
+    border-radius: 14px;
+
+    background: rgba(255,255,255,0.05);
+
+    transition: 0.3s;
+}
+
+.row:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-2px);
+}
+
+/* ALIGNMENTS */
+.row span,
+.row img,
+.row b,
+.row small {
+    justify-self: center;
+}
+
+.row span:first-child {
+    justify-self: start;
+}
+
+/* ICON */
+.row img {
+    width: 40px;
+}
+
+/* TEMP */
+.row b {
+    font-size: 18px;
+}
+
+/* HUMIDITY */
+.row small {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+    text-align: center;
+    padding: 12px 16px;
+    margin-top: auto;
+
+    font-size: 13px;
+
+    background: rgba(0,0,0,0.48);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1000px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    .dashboard {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+    }
+}

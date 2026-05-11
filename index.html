@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mubashir Weather App</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<header class="header">
+    <h1 class="logo">Mubashir Weather App</h1>
+</header>
+
+<main class="dashboard">
+
+    <!-- LEFT PANEL -->
+    <aside class="sidebar">
+
+        <form class="search" id="searchForm">
+            <input type="text" id="cityInput" placeholder="Enter city name">
+            <button type="submit" id="searchBtn" aria-label="Search weather"><i class="fa fa-search"></i></button>
+        </form>
+
+        <p class="status-message" id="statusMessage" role="status"></p>
+
+        <div class="calendar-box">
+            <label>Select Forecast Date</label>
+            <input type="date" id="weatherDate">
+        </div>
+
+        <!-- CURRENT WEATHER (DYNAMIC) -->
+        <div class="weather-now">
+
+            <h2 id="cityName">--</h2>
+            <p id="displayDate">--</p>
+
+            <div class="temp">
+                <img id="weatherIcon" src="" alt="">
+                <h1 id="temperature">--</h1>
+            </div>
+
+            <p class="condition" id="condition">--</p>
+        </div>
+
+        <!-- STATS (DYNAMIC) -->
+        <div class="stats">
+            <div>💧 Humidity: <b id="humidity">--</b></div>
+            <div>🌬 Wind: <b id="wind">--</b></div>
+        </div>
+
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <section class="forecast">
+
+        <h2>5-Day Forecast</h2>
+
+        <div class="forecast-list">
+
+            <!-- HEADINGS (STATIC UI ONLY) -->
+            <div class="forecast-headings">
+                <span>Date</span>
+                <span>Weather</span>
+                <span>Temp</span>
+                <span>Humidity</span>
+            </div>
+
+            <!-- DYNAMIC FORECAST CONTAINER -->
+            <div id="forecastContainer"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 Mubashir Nadeem | Weather App</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
