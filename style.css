@@ -12,34 +12,55 @@ html {
     font-family: "Poppins", sans-serif;
 }
 
-body {
-    height: 100vh;
-    height: 100dvh;
-    width: 100%;
-    overflow: hidden;
-    color: #fff;
+body{
+    height:100vh;
+    height:100dvh;
+    width:100%;
+    overflow:hidden;
+    color:#fff;
 
     background:
-    linear-gradient(115deg, rgba(7, 11, 18, 0.98) 0%, rgba(14, 48, 57, 0.94) 38%, rgba(88, 84, 73, 0.9) 72%, rgba(217, 148, 48, 0.78) 118%),
-    repeating-linear-gradient(155deg, rgba(255,255,255,0.055) 0 1px, transparent 1px 76px),
-    repeating-linear-gradient(24deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 112px),
-    #0f1115;
 
-    display: flex;
-    flex-direction: column;
-    position: relative;
+    /* SOFT LIGHT TEXTURE */
+    repeating-linear-gradient(
+    135deg,
+    rgba(255,255,255,0.04) 0px,
+    rgba(255,255,255,0.04) 1px,
+    transparent 1px,
+    transparent 100px
+    ),
+
+    /* LIGHT PREMIUM GRADIENT */
+    linear-gradient(
+    135deg,
+    #4b6cb7 0%,
+    #5b86e5 25%,
+    #6fa3ef 50%,
+    #87c3ff 75%,
+    #b8dcff 100%
+    );
+
+    background-attachment:fixed;
+
+    display:flex;
+    flex-direction:column;
+    position:relative;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
+/* SOFT ATMOSPHERIC OVERLAY */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
     background:
-    linear-gradient(180deg, rgba(255,255,255,0.16) 0%, transparent 28%),
-    repeating-linear-gradient(108deg, transparent 0 34px, rgba(255,255,255,0.045) 35px 36px, transparent 37px 96px);
-    opacity: 0.55;
-    z-index: 0;
+    linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.02)
+    );
+
+    pointer-events:none;
 }
 
 .header,
